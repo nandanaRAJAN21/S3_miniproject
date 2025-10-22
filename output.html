@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Optimized Grocery List</title>
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            background-image: url('https://img.freepik.com/premium-photo/weight-loss-concept-top-view-photo-scales-dumbbells-tape-measure-plate-with-vegetables-bell-pepper-cauliflower-cucumber-nuts-cutlery-isolated-white-background-with-copyspace_352249-9726.jpg');
+            background-size: cover;
+            background-attachment: fixed;
+            color: #222;
+            text-align: center;
+            padding: 50px;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+        h1, h2, h3, h4 { color: #333; }
+        h1 { color: mediumvioletred; }
+        section { width: 80%; margin: 20px auto; background: cornsilk; padding: 20px; border-radius: 12px; }
+        ul { text-align: left; margin-left: 20px; }
+        li { margin-bottom: 10px; font-size: 18px; }
+        b { color: limegreen; }
+        .ai-result { text-align: left; white-space: pre-line; font-size:18px; }
+    </style>
+</head>
+<body>
+    <h2>🥦 Optimized Grocery List for {{diet_type}} | Goal: {{goal}} | Budget: ₹{{budget}}</h2>
+    {% if warning %}
+    <p style="color: red; font-weight: bold; background: #ffe6e6; padding: 10px; border-radius: 8px;">
+        {{ warning }}
+    </p>
+{% endif %}
+
+    <!-- AI-Generated Grocery List & Meal Plan -->
+    <section>
+        <h3>🛒 Grocery List & 📅 Meal Plan</h3>
+        <div class="ai-result">
+            {{ result|safe }}
+        </div>
+        <p class="note">Note: Prices shown are approximate estimates based on online Indian grocery stores and may vary. Please check local stores for actual prices.</p>
+    </section>
+
+    </section>
+
+    <!-- Tips Section -->
+    <section>
+        <h1>💡 Tips & Optimization</h1>
+        <ul>
+            <li><b>Buy Local:</b> Seasonal veggies are cheaper and fresher.</li>
+            <li><b>Batch Cooking:</b> Save time and energy with planned meals.</li>
+            <li><b>Use Soaked Legumes:</b> Faster cooking and better digestion.</li>
+            <li><b>Prioritize Nutrient Density:</b> Max nutrition per rupee.</li>
+            <li><b>Avoid Processed Snacks:</b> Packaged snacks are expensive and less nutritious.</li>
+            <li><b>Stick to Your List:</b> Keeps budget and health on track.</li>
+            <li><b>Drink plenty of water:</b> Stay hydrated daily.</li>
+            <li><b>Walk regularly:</b> Morning or evening walks promote good health.</li>
+            <li><b>Wash vegetables and fruits thoroughly:</b> Use turmeric & salt water to remove toxins.</li>
+            <li><b>Eat a balanced diet:</b> Include protein, fiber, healthy fats, and complex carbs in every meal.</li>
+            <li><b>Avoid junk food:</b> Minimize unnecessary calories and support long-term health.</li>
+            <li><b>Store food properly:</b> Prevents spoilage and reduces wastage.</li>
+            <li><b>Read labels:</b> Check nutrition info and avoid high sugar, salt, or unhealthy fats.</li>
+            <li><b>Plan grocery shopping:</b> Stick to a list to save money and avoid impulse purchases.</li>
+        </ul>
+</section>
+
+    <section>
+        <h1><i>"Stay Happy..Eat & Stay Healthy"</i></h1>
+    </section>
+</body>
+</html>

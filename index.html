@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>AI Grocery Optimizer</title>
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            background-image: url('https://images.unsplash.com/photo-1542838132-92c53300491e');
+            background-size: cover;
+            background-attachment: fixed;
+            color: #222;
+            text-align: center;
+            padding: 50px;
+        }
+        .form-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 15px;
+            width: 400px;
+            margin: auto;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        select, input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #aaa;
+        }
+        button {
+            background-color: fuchsia;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #d400d4;
+        }
+        h1 {
+            color: saddlebrown;
+            text-shadow: 1px 1px 4px #000;
+        }
+        label {
+            font-weight: bold;
+            color: #333;
+            text-align: left;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <h1><i>AI Grocery Optimizer</i></h1>
+    <div class="form-container">
+         <div id="loading" style="display:none; color:green; font-weight:bold; margin-bottom:10px;">
+         Generating your grocery plan... please wait!
+    </div>
+        <form action="/generate" method="post">
+
+            <label>Diet Type:</label>
+            <select name="dietary_preferences" required>
+                <option value="" disabled selected>Select your diet type</option>
+                <option>Vegetarian</option>
+                <option>Non-Vegetarian</option>
+                <option>Mixed(Veg+Non-Veg)</option>
+                <option>Vegan</option>
+            </select>
+
+            <label>Current Weight (kg):</label>
+            <input type="number" name="current_weight" placeholder="e.g. 68" required>
+
+            <label>Height (cm):</label>
+            <input type="number" name="height" placeholder="e.g. 170" required>
+
+            <label>Age (years):</label>
+            <input type="number" name="age" placeholder="e.g. 28" required>
+
+            <label>Gender:</label>
+            <select name="gender" required>
+                <option value="" disabled selected>Select gender</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+            </select>
+
+            <label>Fitness Goal:</label>
+            <select name="fitness_goals" required>
+                <option value="" disabled selected>Select your goal</option>
+                <option>Muscle Gain</option>
+                <option>Weight Loss</option>
+                <option>Maintenance</option>
+                <option>Weight Gain</option>
+            </select>
+
+            <label>Target Change (kg):</label>
+            <input type="number" name="target_change" placeholder="e.g. 5" required>
+
+            <label>Time Period (weeks/months):</label>
+            <input type="text" name="time_period" placeholder="e.g. 2 months">
+
+            <label>Activity Level:</label>
+            <select name="lifestyle_factors" required>
+                <option value="" disabled selected>Select activity level</option>
+                <option>Active</option>
+                <option>Sedentary</option>
+            </select>
+
+            <label>Dietary Restrictions:</label>
+            <select name="dietary_restrictions">
+                <option value="" disabled selected>Select any allergens/restrictions</option>
+                <option>Dairy</option>
+                <option>Gluten</option>
+                <option>Soy</option>
+                <option>Meat</option>
+                <option>Seafood</option>
+                <option>None</option>
+                <option>Others</option>
+            </select>
+
+            <label>Health Conditions:</label>
+            <select name="health_conditions">
+                <option value="" disabled selected>Select health condition</option>
+                <option>High BP</option>
+                <option>Diabetes</option>
+                <option>Thyroid</option>
+                <option>Heart-Diseases</option>
+                <option>None</option>
+                <option>Others</option>
+            </select>
+
+            <label>Additional Info:</label>
+            <input type="text" name="user_query" placeholder="Anything more to say about health/allergies/diet plan">
+
+            <label>Your Budget (₹):</label>
+            <input type="number" name="budget" placeholder="e.g. 1500" required>
+
+            <label>Plan Duration (days/weeks):</label>
+            <input type="number" name="plan_duration" placeholder="e.g. 7" min="1" required>
+
+            <button type="submit">Optimize Now</button>
+        </form>
+    </div>
+<script>
+document.querySelector("form").onsubmit = function() {
+    document.getElementById("loading").style.display = "block";
+};
+</script>
+</body>
+</html>
